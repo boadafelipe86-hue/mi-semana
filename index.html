@@ -27,4 +27,226 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 .auth-title span { color: var(--acc); }
 .auth-sub { font-size: 14px; color: var(--text2); text-align: center; margin-bottom: 3rem; line-height: 1.6; }
 .auth-form { width: 100%; max-width: 360px; }
-.auth-input { width: 100%; background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--r); padding: 14px 16px; font-size: 16px; color: var(--text); font-family: 'DM San
+.auth-input { width: 100%; background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--r); padding: 14px 16px; font-size: 16px; color: var(--text); font-family: 'DM Sans', sans-serif; outline: none; margin-bottom: 12px; transition: border-color 0.2s; }
+.auth-input:focus { border-color: var(--acc); }
+.auth-input::placeholder { color: var(--text3); }
+.auth-btn { width: 100%; background: var(--acc); color: #0a0a0a; border: none; border-radius: var(--r); padding: 14px; font-size: 15px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: background 0.2s, transform 0.1s; }
+.auth-btn:active { transform: scale(0.98); }
+.auth-btn:disabled { background: var(--bg3); color: var(--text3); cursor: not-allowed; }
+.auth-msg { margin-top: 16px; font-size: 13px; color: var(--text2); text-align: center; line-height: 1.6; }
+.auth-msg.success { color: #4ade80; } .auth-msg.error { color: #f87171; }
+#app-screen { display: none; min-height: 100vh; flex-direction: column; }
+#app-screen.visible { display: flex; }
+.top-bar { display: flex; align-items: center; justify-content: space-between; padding: 56px 20px 16px; background: var(--bg); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); }
+.top-greeting { font-size: 13px; color: var(--text2); }
+.top-date { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; margin-top: 2px; }
+.signout-btn { background: none; border: 1px solid var(--border2); border-radius: 8px; padding: 6px 12px; font-size: 12px; color: var(--text2); cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.week-nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; }
+.week-label { font-size: 13px; font-weight: 500; color: var(--text); }
+.week-btn { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text2); font-size: 14px; }
+.progress-wrap { padding: 0 20px 12px; }
+.progress-bar-bg { height: 3px; background: var(--bg3); border-radius: 99px; margin-bottom: 6px; }
+.progress-bar-fg { height: 3px; background: var(--acc); border-radius: 99px; transition: width 0.5s ease; }
+.progress-label { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; }
+.days-scroll { overflow-x: auto; display: flex; gap: 6px; padding: 0 20px 16px; scrollbar-width: none; }
+.days-scroll::-webkit-scrollbar { display: none; }
+.day-tab { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; cursor: pointer; transition: all 0.15s; min-width: 52px; }
+.day-tab.active { background: var(--acc); border-color: var(--acc); }
+.day-tab.active .day-name, .day-tab.active .day-num { color: #0a0a0a; }
+.day-name { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; font-family: 'DM Mono', monospace; }
+.day-num { font-size: 16px; font-weight: 500; color: var(--text); margin-top: 2px; }
+.day-dot { width: 4px; height: 4px; background: #4ade80; border-radius: 50%; margin-top: 4px; }
+.day-dot.hidden { opacity: 0; }
+.content { flex: 1; overflow-y: auto; padding: 0 20px 120px; }
+.cat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 10px; overflow: hidden; }
+.cat-header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; cursor: pointer; user-select: none; }
+.cat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.cat-name { font-size: 14px; font-weight: 500; flex: 1; }
+.cat-count { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; background: var(--bg3); border-radius: 6px; padding: 2px 7px; }
+.cat-chevron { color: var(--text3); font-size: 10px; transition: transform 0.2s; }
+.cat-card.collapsed .cat-chevron { transform: rotate(-90deg); }
+.cat-body { border-top: 1px solid var(--border); }
+.cat-body.hidden { display: none; }
+.task-row { display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid var(--border); }
+.task-row:last-of-type { border-bottom: none; }
+.task-check { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--border2); flex-shrink: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; background: none; }
+.task-check.done { border-color: var(--acc); background: var(--acc); }
+.task-check.done::after { content: ''; width: 5px; height: 9px; border: 2px solid #0a0a0a; border-top: none; border-left: none; transform: rotate(45deg) translate(-1px,-1px); }
+.task-text { flex: 1; font-size: 14px; color: var(--text); line-height: 1.4; }
+.task-text.done { color: var(--text3); text-decoration: line-through; }
+.task-prio { font-size: 10px; border-radius: 5px; padding: 2px 7px; font-family: 'DM Mono', monospace; flex-shrink: 0; }
+.prio-alta { background: rgba(248,113,113,0.12); color: #f87171; }
+.prio-media { background: rgba(251,146,60,0.12); color: #fb923c; }
+.prio-baja { background: rgba(74,222,128,0.12); color: #4ade80; }
+.task-del { background: none; border: none; color: var(--text3); font-size: 18px; cursor: pointer; padding: 0 2px; line-height: 1; opacity: 0; transition: opacity 0.15s; }
+.task-row:hover .task-del { opacity: 1; }
+.add-wrap { padding: 10px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.add-row { display: flex; gap: 8px; }
+.add-input { flex: 1; background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: 14px; color: var(--text); font-family: 'DM Sans', sans-serif; outline: none; }
+.add-input::placeholder { color: var(--text3); }
+.add-row-meta { display: flex; gap: 8px; }
+.prio-select { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 13px; color: var(--text2); font-family: 'DM Sans', sans-serif; outline: none; }
+.add-btn { background: var(--acc); color: #0a0a0a; border: none; border-radius: 8px; padding: 9px 14px; font-size: 13px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; white-space: nowrap; }
+.loading-overlay { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 100; flex-direction: column; gap: 12px; }
+.loading-overlay.hidden { display: none; }
+.spinner { width: 28px; height: 28px; border: 2px solid var(--border2); border-top-color: var(--acc); border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: 13px; color: var(--text3); font-family: 'DM Mono', monospace; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--bg3); border: 1px solid var(--border2); border-radius: 10px; padding: 10px 18px; font-size: 13px; color: var(--text2); transition: transform 0.3s ease; z-index: 200; white-space: nowrap; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="loading-overlay" id="loading"><div class="spinner"></div><div class="loading-text">cargando...</div></div>
+<div id="auth-screen">
+  <div class="auth-logo">Mi Semana · v1.0</div>
+  <h1 class="auth-title">Organiza tu<br/><span>semana.</span></h1>
+  <p class="auth-sub">Ingresa tu email y te enviamos<br/>un código para entrar.</p>
+  <div class="auth-form">
+    <div id="step-email">
+      <input class="auth-input" type="email" id="email-input" placeholder="tu@email.com" autocomplete="email" onkeydown="if(event.key==='Enter')sendOtp()"/>
+      <button class="auth-btn" id="send-btn" onclick="sendOtp()">Enviar código</button>
+    </div>
+    <div id="step-otp" style="display:none">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:12px;text-align:center;line-height:1.6">Código de 6 dígitos enviado a<br/><span id="email-shown" style="color:var(--acc)"></span></p>
+      <input class="auth-input" type="text" id="otp-input" placeholder="000000" maxlength="6" inputmode="numeric" autocomplete="one-time-code" style="text-align:center;font-size:24px;letter-spacing:0.3em;font-family:'DM Mono',monospace" onkeydown="if(event.key==='Enter')verifyOtp()"/>
+      <button class="auth-btn" id="verify-btn" onclick="verifyOtp()">Entrar</button>
+      <button onclick="backToEmail()" style="background:none;border:none;color:var(--text3);font-size:13px;width:100%;margin-top:10px;cursor:pointer;font-family:'DM Sans',sans-serif">← Cambiar email</button>
+    </div>
+    <div class="auth-msg" id="auth-msg"></div>
+  </div>
+</div>
+<div id="app-screen">
+  <div class="top-bar">
+    <div><div class="top-greeting">Hola, Felipe</div><div class="top-date" id="today-label"></div></div>
+    <button class="signout-btn" onclick="signOut()">Salir</button>
+  </div>
+  <div class="week-nav">
+    <button class="week-btn" onclick="changeWeek(-1)">&#8592;</button>
+    <span class="week-label" id="week-label"></span>
+    <button class="week-btn" onclick="changeWeek(1)">&#8594;</button>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar-bg"><div class="progress-bar-fg" id="progress-bar" style="width:0%"></div></div>
+    <div class="progress-label" id="progress-label">0 de 0 tareas</div>
+  </div>
+  <div class="days-scroll" id="days-tabs"></div>
+  <div class="content" id="content"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const sb = supabase.createClient('https://eqacfwxewwaihlymecus.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVxYWNmd3hld3dhaWhseW1lY3VzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5Mjc1NjEsImV4cCI6MjA5MjUwMzU2MX0.p3BBoLtZsT7k44vaqcR40nXmZS4yRts7KD5hoOdXFJE');
+const DAYS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const CATS=[{id:'trabajo',name:'Trabajo',color:'#60a5fa'},{id:'salud',name:'Salud',color:'#4ade80'},{id:'hogar',name:'Hogar',color:'#fb923c'},{id:'personal',name:'Personal',color:'#f472b6'},{id:'hijas',name:'Hijas',color:'#a78bfa'}];
+let state={user:null,weekOffset:0,dayIndex:0,tasks:[],collapsed:{}};
+async function init(){
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  const {data:{session}}=await sb.auth.getSession();
+  if(session){state.user=session.user;await showApp();}else hideLoading();
+  sb.auth.onAuthStateChange(async(event,session)=>{
+    if(event==='SIGNED_IN'&&session){state.user=session.user;await showApp();}
+    else if(event==='SIGNED_OUT'){state.user=null;document.getElementById('app-screen').classList.remove('visible');document.getElementById('auth-screen').style.display='flex';}
+  });
+}
+function hideLoading(){document.getElementById('loading').classList.add('hidden');}
+async function sendOtp(){
+  const email=document.getElementById('email-input').value.trim();
+  const msg=document.getElementById('auth-msg');
+  const btn=document.getElementById('send-btn');
+  if(!email){msg.textContent='Ingresa tu email primero.';msg.className='auth-msg error';return;}
+  btn.disabled=true;btn.textContent='Enviando...';msg.textContent='';
+  const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+  if(error){msg.textContent='Error: '+error.message;msg.className='auth-msg error';}
+  else{document.getElementById('email-shown').textContent=email;document.getElementById('step-email').style.display='none';document.getElementById('step-otp').style.display='block';setTimeout(()=>document.getElementById('otp-input').focus(),100);}
+  btn.disabled=false;btn.textContent='Enviar código';
+}
+async function verifyOtp(){
+  const email=document.getElementById('email-input').value.trim();
+  const token=document.getElementById('otp-input').value.trim();
+  const msg=document.getElementById('auth-msg');
+  const btn=document.getElementById('verify-btn');
+  if(token.length<6){msg.textContent='Ingresa el código completo.';msg.className='auth-msg error';return;}
+  btn.disabled=true;btn.textContent='Verificando...';
+  const {error}=await sb.auth.verifyOtp({email,token,type:'email'});
+  if(error){msg.textContent='Código incorrecto o expirado.';msg.className='auth-msg error';btn.disabled=false;btn.textContent='Entrar';}
+}
+function backToEmail(){document.getElementById('step-otp').style.display='none';document.getElementById('step-email').style.display='block';document.getElementById('otp-input').value='';document.getElementById('auth-msg').textContent='';}
+async function signOut(){await sb.auth.signOut();showToast('Sesión cerrada');}
+async function showApp(){
+  document.getElementById('auth-screen').style.display='none';
+  document.getElementById('app-screen').classList.add('visible');
+  const dow=new Date().getDay();state.dayIndex=(dow+6)%7;
+  updateDateLabels();await loadTasks();hideLoading();render();
+}
+function updateDateLabels(){
+  const dates=getWeekDates();
+  document.getElementById('today-label').textContent=new Date().toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
+  const f=d=>d.toLocaleDateString('es-CO',{day:'numeric',month:'short'});
+  document.getElementById('week-label').textContent=f(dates[0])+' — '+f(dates[6]);
+}
+function getWeekDates(){
+  const now=new Date(),dow=now.getDay(),mon=new Date(now);
+  mon.setDate(now.getDate()-((dow+6)%7)+state.weekOffset*7);
+  return DAYS.map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d;});
+}
+async function loadTasks(){
+  if(!state.user)return;
+  const {data,error}=await sb.from('tasks').select('*').eq('user_id',state.user.id).eq('week_offset',state.weekOffset).order('created_at',{ascending:true});
+  if(!error)state.tasks=data||[];
+}
+function changeWeek(d){state.weekOffset+=d;updateDateLabels();loadTasks().then(render);}
+function render(){renderDays();renderContent();renderProgress();}
+function renderDays(){
+  const dates=getWeekDates(),container=document.getElementById('days-tabs');
+  container.innerHTML='';
+  DAYS.forEach((name,i)=>{
+    const has=state.tasks.some(t=>t.day_index===i);
+    const btn=document.createElement('div');
+    btn.className='day-tab'+(i===state.dayIndex?' active':'');
+    btn.innerHTML=`<div class="day-name">${name}</div><div class="day-num">${dates[i].getDate()}</div><div class="day-dot${has?'':' hidden'}"></div>`;
+    btn.onclick=()=>{state.dayIndex=i;render();};
+    container.appendChild(btn);
+  });
+  const active=container.querySelector('.active');
+  if(active)active.scrollIntoView({inline:'center',behavior:'smooth'});
+}
+function renderProgress(){
+  const dt=state.tasks.filter(t=>t.day_index===state.dayIndex),total=dt.length,done=dt.filter(t=>t.done).length,pct=total>0?Math.round(done/total*100):0;
+  document.getElementById('progress-bar').style.width=pct+'%';
+  document.getElementById('progress-label').textContent=`${done} de ${total} tareas completadas · ${pct}%`;
+}
+function renderContent(){
+  const content=document.getElementById('content'),dayTasks=state.tasks.filter(t=>t.day_index===state.dayIndex);
+  let html='';
+  CATS.forEach(cat=>{
+    const tasks=dayTasks.filter(t=>t.category===cat.id),collapsed=state.collapsed[cat.id],done=tasks.filter(t=>t.done).length;
+    html+=`<div class="cat-card${collapsed?' collapsed':''}" id="cat_${cat.id}"><div class="cat-header" onclick="toggleCat('${cat.id}')"><div class="cat-dot" style="background:${cat.color}"></div><span class="cat-name" style="color:${cat.color}">${cat.name}</span><span class="cat-count">${done}/${tasks.length}</span><span class="cat-chevron">▼</span></div><div class="cat-body${collapsed?' hidden':''}">`;
+    tasks.forEach(task=>{html+=`<div class="task-row"><div class="task-check${task.done?' done':''}" onclick="toggleTask('${task.id}',${!task.done})"></div><span class="task-text${task.done?' done':''}">${esc(task.text)}</span><span class="task-prio prio-${task.priority}">${task.priority}</span><button class="task-del" onclick="deleteTask('${task.id}')">×</button></div>`;});
+    html+=`<div class="add-wrap"><div class="add-row"><input class="add-input" id="inp_${cat.id}" type="text" placeholder="Nueva tarea..." onkeydown="if(event.key==='Enter')addTask('${cat.id}')"></div><div class="add-row-meta"><select class="prio-select" id="sel_${cat.id}"><option value="alta">Alta</option><option value="media" selected>Media</option><option value="baja">Baja</option></select><button class="add-btn" onclick="addTask('${cat.id}')">+ Agregar</button></div></div></div></div>`;
+  });
+  content.innerHTML=html;
+}
+function toggleCat(id){state.collapsed[id]=!state.collapsed[id];render();}
+async function toggleTask(id,done){
+  const task=state.tasks.find(t=>t.id===id);if(task)task.done=done;render();
+  const {error}=await sb.from('tasks').update({done}).eq('id',id);
+  if(error){if(task)task.done=!done;render();showToast('Error al guardar');}
+}
+async function addTask(catId){
+  const inp=document.getElementById('inp_'+catId),sel=document.getElementById('sel_'+catId),text=inp.value.trim();
+  if(!text)return;inp.value='';
+  const {data,error}=await sb.from('tasks').insert({user_id:state.user.id,text,category:catId,priority:sel.value,done:false,week_offset:state.weekOffset,day_index:state.dayIndex}).select().single();
+  if(!error&&data){state.tasks.push(data);render();setTimeout(()=>{const el=document.getElementById('inp_'+catId);if(el)el.focus();},50);}
+  else showToast('Error al agregar tarea');
+}
+async function deleteTask(id){
+  state.tasks=state.tasks.filter(t=>t.id!==id);render();
+  const {error}=await sb.from('tasks').delete().eq('id',id);
+  if(error){showToast('Error al eliminar');await loadTasks();render();}
+}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+init();
+</script>
+</body>
+</html>
